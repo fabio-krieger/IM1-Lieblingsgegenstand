@@ -2,9 +2,7 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <!--
-    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" type="image/svg+xml" href="img/icon-karabiner.svg">
@@ -17,10 +15,10 @@
             <div class="header-title">
                 04 - Impressum
             </div>
-            <nav class="mainnav">
+            <nav class="mainnav" aria-label="Hauptnavigation">
                 <ul>
                     <li>
-                        <a href="index.html"    >Home</a>
+                        <a href="index.html"    >Start</a>
                     </li>
                     <li>
                         <a href="aboutme.html">Über mich</a>
@@ -34,7 +32,7 @@
     </header>
     <main>
         <section class="main-section">
-            <h1>Impressum</h1>
+            <h1 class="legal-title">Impressum</h1>
         </section>
         <section class="main-section">
             <div class="grid-wrapper-third">
@@ -80,13 +78,37 @@
     </main>
     <footer>
         <section class="footer-section">
-            <button id="theme-toggle">
-                <img src="img/icon-darkmode.svg" alt="theme-icon">
+            <button type="button" data-theme-toggle>
+                <img src="img/icon-darkmode.svg" alt="">
                 <span>Dunkel</span>
             </button>
-            <a class="active" href="impressum.html">Impressum</a>
+            <a class="active" aria-current="page" href="impressum.html">Impressum</a>
         </section>
     </footer>
-    <script src="js/theme-toggle.js"></script>
+    <button class="menu-button menu-open" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false" hidden>
+        <span class="menu-icon" aria-hidden="true"></span>
+    </button>
+    <dialog class="mobile-menu" id="mobile-menu" aria-labelledby="mobile-menu-title">
+        <div class="mobile-menu-top">
+            <button type="button" data-theme-toggle>
+                <img src="img/icon-darkmode.svg" alt="">
+                <span>Dunkel</span>
+            </button>
+            <a href="impressum.html" aria-current="page">Impressum</a>
+        </div>
+        <p id="mobile-menu-title">Wohin geht’s?</p>
+        <nav aria-label="Mobile Hauptnavigation">
+            <ul>
+                <li><a href="index.html"><span class="menu-number" aria-hidden="true">01</span><span>Start</span></a></li>
+                <li><a href="aboutme.html"><span class="menu-number" aria-hidden="true">02</span><span>Über<br>mich</span></a></li>
+                <li><a href="contact.html"><span class="menu-number" aria-hidden="true">03</span><span>Kontakt</span></a></li>
+            </ul>
+        </nav>
+        <button class="menu-button menu-close" type="button" aria-label="Menü schliessen" autofocus>
+            <span class="menu-icon" aria-hidden="true"></span>
+        </button>
+    </dialog>
+    <script src="js/mobile-menu.js" defer></script>
+    <script src="js/theme-toggle.js" defer></script>
 </body>
 </html>
